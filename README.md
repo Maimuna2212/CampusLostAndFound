@@ -1,56 +1,53 @@
-# Welcome to your Expo app 👋
+# CampusLostAndFound
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A React Native (Expo) mobile application developed for Mobile Application Development, Practical Tutorial 09: Cloud Databases in React Native. The app is a campus notice board on which lost and found items are posted, and the data is stored in Firebase Cloud Firestore.
 
-## Get started
+## What Was Built
 
-1. Install dependencies
+In this lab session, an Expo React Native application was connected to a Cloud Firestore database using the Firebase Modular Web SDK. Full CRUD (Create, Read, Update, Delete) functionality was implemented. New lost or found notices are created through a slide-up modal form, and existing notices can be edited in the same modal. The status of a notice can be switched between "Lost" and "Found" with a single tap, and a notice is deleted only after a confirmation alert showing the item's name.
 
-   ```bash
-   npm install
-   ```
+Real-time synchronization was achieved with the `onSnapshot` listener, so every change made on any device or in the Firebase Console is reflected in the app immediately without a manual refresh. A summary header shows the live number of Lost and Found items, and filter chips (All, Lost, Found) are used to narrow the list. The dashboard header, stats and filters remain fixed, while only the list of posted items is scrollable.
 
-2. Start the app
+## Project Structure
 
-   ```bash
-   npx expo start
-   ```
+CampusLostAndFound/
+├── app/
+│   ├── _layout.tsx          # Root navigation layout (Expo Router)
+│   └── index.tsx            # Main screen UI (list, filters, add/edit modal)
+├── config/
+│   └── firebaseConfig.ts    # Firebase initialization and Firestore export
+├── services/
+│   └── itemService.ts       # All Firestore CRUD functions
+├── Output_Screens/          # Screenshots of the running app and Firestore data
+├── package.json
+└── app.json
 
-In the output, you'll find options to open the app in a
+Firebase is configured once in `config/firebaseConfig.ts`, and all Firestore operations are kept in `services/itemService.ts`, so the screen code only calls functions such as `addItem()` and `deleteItem()`.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Technologies Used
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+Expo, React Native, TypeScript, Expo Router, Firebase (Cloud Firestore, JavaScript Web SDK) and @expo/vector-icons.
 
-## Get a fresh project
+## Setup and Running
 
-When you're ready, run:
+The project was created with Expo, and the dependencies were installed using:
 
-```bash
-npm run reset-project
-```
+npx expo install firebase @expo/vector-icons
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+A Firebase project named CampusLostAndFound was created, a Cloud Firestore database was initialized in test mode, and a web app was registered to obtain the configuration values. These values were placed in `config/firebaseConfig.ts`. The application is started with:
 
-### Other setup steps
+npx expo start
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+and opened on a device or emulator through Expo Go.
 
-## Learn more
+## Firestore Data Model
 
-To learn more about developing your project with Expo, look at the following resources:
+Items are stored in the `lost_items` collection. Each document contains the fields `title`, `location`, `contact`, `status` ("Lost" or "Found") and `createdAt` (a server timestamp).
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Output Screenshots
 
-## Join the community
+Screenshots of the app and the Firestore database are available in the `Output_Screens` folder.
 
-Join our community of developers creating universal apps.
+## Note on Security
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Firestore was used in test mode, which is suitable for learning and lab testing only. In a production application, Firebase Authentication and proper Firestore Security Rules must be configured.
